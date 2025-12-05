@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfólio pessoal (Currículo Online)</title>
+
+    <style> 
+        :root {
+            --bg: #f5f5f5;
+            --text: #333;
+            --card: white;
+            --menu: #222;
+            --header: #111;
+        }
+
+        body.dark {
+            --bg: #1b1b1b;
+            --text: #eee;
+            --card: #333;
+            --menu: #444;
+            --header: #000;
+        }
+
+        body {
+            margin-top: 90px;
+            font-family: Arial, Helvetica, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            transition: .3s;
+        }
+
+        header {
+            background: var(--header);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+
+        nav {
+            background: var(--menu);
+            padding: 10px;
+            text-align: center;
+
+            position: fixed; /*Fixa o menu*/
+            top: 0;          /*Cola no topo */
+            left: 0;
+            width: 100%;     /* Ocupação da largura */
+            z-index:1000;    /* Fica acima */
+        }
+
+        nav a {
+            color: white;
+            margin: 0 15px;
+            text-decoration: none;
+            font-size: 18px;
+        }
+
+        nav a:hover {
+            color: #aaa;
+        }
+
+        #btnTema, #btnMenu {
+            background: white;
+            color: black;
+            padding: 6px 10px;
+            border-radius: 6px;
+            border: none;
+            cursor: pointer;
+            margin-left: 10px;
+        }
+
+        section {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 20px;
+            background: var(--card);
+            border-radius: 10px;
+        }
+
+        h2 {
+            border-left: 5px solid var(--header);
+            padding-left: 10px;
+        }
+
+        /* Formulário */
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        input, textarea {
+            padding: 10px;
+            font-size: 16px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            padding: 12px;
+            background: var(--header);
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+            border-radius: 6px;
+        }
+
+        button:hover {
+            background: #333;
+        }
+
+        .sucesso { color: green; font-weight: bold; }
+        .erro { color: red; font-weight: bold; }
+
+        /* Menu responsivo */
+
+        #links {
+            display: block;
+        }
+
+        @media (max-width: 600px) {
+            #links {
+                display: none;
+                flex-direction: column;
+            }
+            nav a {
+                display: block;
+                padding: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Aline Rafaella Souza Baltazar</h1>
+        <p>Cientista de Dados - Técnico em Química</p>
+        <button id="btnTema">Alternar Tema</button>
+    </header>
+
+    <nav>
+        <button id="btnMenu">Menu</button>
+        <div id="links">
+            <a href="#sobre">Sobre mim</a>
+            <a href="#formacao">Formação</a>
+            <a href="#portfolio">Portfólio</a>
+            <a href="#contato">Contato</a>
+        </div>
+    </nav>
+
+    <!-- SOBRE -->
+
+    <section id="sobre">
+        <h2>Sobre mim</h2>
+        <p>Sou Técnica em Química, formada com foco em análises laboratoriais e controle de qualidade. 
+        Desenvolvi interesse em transformar dados em informação prática, o que me levou a estudar tecnologia.</p>
+
+        <p>Sou dedicada, curiosa e motivada a aprender continuamente. Meu objetivo é atuar em projetos que combinam 
+        análise, tecnologia e pensamento crítico.</p>
+
+        <h3>Hobbies</h3>
+        <ul>
+            <li>Sou apaixonada por música e toco violino e clarinete.</li>
+        </ul>
+    </section>
+
+    <!-- FORMAÇÃO -->
+
+    <section id="formacao">
+        <h2>Formação Acadêmica</h2>
+        <p><strong>Tecnólogo em Ciência de Dados</strong> - Centro Universitário Internacional Uninter - Rio Claro, cursando.</p>
+        <p><strong>Analista de Dados</strong> - Growdev - Rio Grande Sul, conclusão 2024.</p>
+        <p><strong>Técnico em Química</strong> — Etec Pref. Alberto Feres - Araras, conclusão 2010.</p>
+        <p><strong>Rotinas Administrativas</strong> - Microlins - Santa Gertrudes, conclusão 2009.</p>
+
+        <h3>Cursos e Idiomas</h3>
+        <ul>
+            <li>Python</li>
+            <li>SQL</li>
+            <li>Power BI</li>
+        </ul>
+    </section>
+
+    <!-- PORTFÓLIO -->
+    <section id="portfolio">
+        <h2>Portfólio</h2>
+        <p>Links dos meus projetos:</p>
+
+        <ul>
+            <li><a href="https://github.com/alineRafaella" target="_blank">github.com/alineRafaella</a></li>
+            <a href="https://www.linkedin.com/in/aline-rafaella-souza-baltazar-526a1427b"target="_blank">www.linkedin.com/in/aline-rafaella-souza-baltazar-526a1427b</a>
+        </ul>
+    </section>
+
+    <!-- CONTATO -->
+
+    <section id="contato">
+        <h2>Contato</h2>
+
+        <form id="formContato">
+            <input type="text" id="nome" placeholder="Nome completo">
+            <input type="email" id="email" placeholder="E-mail">
+            <textarea id="mensagem" rows="5" placeholder="Mensagem"></textarea>
+            <button type="submit">Enviar</button>
+            <p id="retorno"></p>
+        </form>
+    </section>
+
+    <script>
+        // Tema claro/escuro
+
+        document.getElementById("btnTema").addEventListener("click", () => {
+            document.body.classList.toggle("dark");
+        });
+
+        // Menu responsivo
+
+        document.getElementById("btnMenu").addEventListener("click", () => {
+            const menu = document.getElementById("links");
+            menu.style.display = menu.style.display === "block" ? "none" : "block";
+        });
+
+        // Formulário
+
+        const form = document.getElementById("formContato");
+        const retorno = document.getElementById("retorno");
+
+        form.addEventListener("submit", function(e) {
+            e.preventDefault();
+
+            const nome = document.getElementById("nome").value.trim();
+            const email = document.getElementById("email").value.trim();
+            const mensagem = document.getElementById("mensagem").value.trim();
+
+            if (!nome || !email || !mensagem) {
+                retorno.textContent = "Preencha todos os campos!";
+                retorno.className = "erro";
+                return;
+            }
+
+            if (!email.includes("@") || !email.includes(".")) {
+                retorno.textContent = "Digite um e-mail válido!";
+                retorno.className = "erro";
+                return;
+            }
+
+            retorno.textContent = "Mensagem enviada com sucesso! (Simulação)";
+            retorno.className = "sucesso";
+
+            form.reset();
+        });
+    </script>
+
+</body>
+</html>
